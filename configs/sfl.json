@@ -1,5 +1,5 @@
 {
-    "name": "sing-box",
+    "name": "sfl",
     "source": {
         "type": "github",
         "repo": "SagerNet/sing-box",
@@ -8,7 +8,7 @@
         }
     },
     "package": {
-        "name": "sing-box",
+        "name": "sfl",
         "maintainer": "SagerNet",
         "section": "net",
         "priority": "optional",
