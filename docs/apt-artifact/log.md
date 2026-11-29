@@ -104,4 +104,6 @@ both packages ship files under `/opt/sing-box/` and declare neither `Conflicts` 
 - [x] `bash scripts/build-repo.sh configs/sfl.json` downloaded and validated SFL v1.14.6;
   `dpkg-deb -f` confirmed `Package: sfl` and `Architecture: amd64`.
 - [x] `bash tests/test-build-repo.sh` passed, including signed metadata with a temporary key.
-- Production signing and Pages deployment were not run.
+- [x] Merge commit f06d97e triggered run 46230733840; every step, including Deploy Pages, succeeded.
+  The live `Packages` index lists sfl 1.14.6, orca-ide 1.4.281 and alacritty 0.16.1;
+  `gpgv` accepted `InRelease` with `public.key`, and `pool/sfl/sfl_1.14.6_amd64.deb` returned HTTP 200.
