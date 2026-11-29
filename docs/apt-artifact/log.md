@@ -91,3 +91,17 @@ The canonical public APT source offered alacritty 0.16.1, SFL/sing-box 1.14.4,
 and the newly added orca-ide 1.4.244. An isolated client accepted the production key
 and downloaded the Orca DEB with its upstream SHA256 digest; see [Orca verification](../orca/log.md).
 No Pages settings or signing secrets were changed in this session.
+
+## SFL package rename (2026-11-28)
+
+SagerNet/sing-box renamed the SFL Debian package from `sing-box` to `sfl` in v1.14.5.
+The config, site and README now use `sfl`; the upstream repository, asset pattern and package
+validation are unchanged. Existing users must remove `sing-box` before installing `sfl` because
+both packages ship files under `/opt/sing-box/` and declare neither `Conflicts` nor `Replaces`.
+
+### Verification
+
+- [x] `bash scripts/build-repo.sh configs/sfl.json` downloaded and validated SFL v1.14.6;
+  `dpkg-deb -f` confirmed `Package: sfl` and `Architecture: amd64`.
+- [x] `bash tests/test-build-repo.sh` passed, including signed metadata with a temporary key.
+- Production signing and Pages deployment were not run.

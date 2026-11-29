@@ -9,12 +9,11 @@ and retains one release per application, for every configured architecture.
 
 | APT package | Upstream | Architectures |
 | --- | --- | --- |
-| `sing-box` (SFL desktop client) | [SagerNet/sing-box](https://github.com/SagerNet/sing-box/releases), `SFL-*.deb` | amd64 |
+| `sfl` (SFL desktop client) | [SagerNet/sing-box](https://github.com/SagerNet/sing-box/releases), `SFL-*.deb` | amd64 |
 | `alacritty` | [AtticusZeller/alacritty-deb](https://github.com/AtticusZeller/alacritty-deb/releases) | amd64 |
 | `orca-ide` (Orca IDE) | [stablyai/orca](https://github.com/stablyai/orca/releases) | amd64 |
 
-SFL's Debian package name is `sing-box`. This repository serves the desktop client under that
-name; there is no separate `sing-box-desktop` package.
+Upstream renamed the SFL desktop client's Debian package from `sing-box` to `sfl` in v1.14.5.
 GUI applications are published for amd64 only. Command-line tools may use amd64 or arm64;
 armhf is not supported. All currently configured applications are GUI applications.
 
@@ -25,7 +24,7 @@ Its Debian package name is `orca-ide`, avoiding the GNOME screen reader's `orca`
 
 ```bash
 curl -fsSL https://docs.atticux.me/deb-index/install.sh | sudo bash
-sudo apt install sing-box
+sudo apt install sfl
 ```
 
 Or manually:
@@ -35,11 +34,23 @@ sudo install -d -m 755 /etc/apt/keyrings
 curl -fsSL https://docs.atticux.me/deb-index/public.key | sudo gpg --dearmor -o /etc/apt/keyrings/deb-index.gpg
 echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/deb-index.gpg] https://docs.atticux.me/deb-index stable main" | sudo tee /etc/apt/sources.list.d/deb-index.list
 sudo apt update
-sudo apt install sing-box
+sudo apt install sfl
 ```
 
 After publication, APT can update packages with `sudo apt update && sudo apt upgrade`.
 Unattended installation depends on the machine's own automatic-update configuration.
+
+### Migrate an existing SFL installation
+
+If you installed this repository's SFL desktop client as `sing-box`, refresh the APT indexes,
+then remove the old package before installing `sfl`. The packages share file paths under
+`/opt/sing-box/` and do not declare `Conflicts` or `Replaces`, so installing `sfl` alongside
+`sing-box` fails with a file conflict.
+
+```bash
+sudo apt update
+sudo apt remove sing-box && sudo apt install sfl
+```
 
 ## Uninstall repository
 

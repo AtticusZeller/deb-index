@@ -30,7 +30,7 @@ MOCK
 chmod +x "$work/bin/gh"
 export PATH="$work/bin:$PATH"
 cat > "$work/package/DEBIAN/control" <<'CONTROL'
-Package: sing-box
+Package: sfl
 Version: 1.2.3
 Architecture: amd64
 Maintainer: Test <test@example.com>
@@ -38,15 +38,15 @@ Description: Build regression fixture
 CONTROL
 dpkg-deb --build "$work/package" "$work/assets/SFL-1.2.3-amd64.deb" >/dev/null
 cat > "$work/repo/package.json" <<'CONFIG'
-{"package":{"name":"sing-box","architectures":["amd64"]},"source":{"repo":"example/repo","asset_patterns":{"amd64":"^SFL-.*-amd64\\.deb$"}}}
+{"package":{"name":"sfl","architectures":["amd64"]},"source":{"repo":"example/repo","asset_patterns":{"amd64":"^SFL-.*-amd64\\.deb$"}}}
 CONFIG
 printf '%s\n' '{"draft":false,"prerelease":false,"tag_name":"v1.2.3","assets":[{"name":"SFL-1.2.3-amd64.deb"}]}' > "$TEST_RELEASE"
-mkdir -p "$work/repo/pool/sing-box"
-cp "$work/assets/SFL-1.2.3-amd64.deb" "$work/repo/pool/sing-box/old_amd64.deb"
+mkdir -p "$work/repo/pool/sfl"
+cp "$work/assets/SFL-1.2.3-amd64.deb" "$work/repo/pool/sfl/old_amd64.deb"
 bash "$work/repo/scripts/build-repo.sh" "$work/repo/package.json"
 [[ $(find "$work/repo/pool" -name '*.deb' | wc -l) == 1 ]]
-latest="$work/repo/pool/sing-box/sing-box_1.2.3_amd64.deb"
-[[ -f "$latest" && ! -f "$work/repo/pool/sing-box/old_amd64.deb" ]]
+latest="$work/repo/pool/sfl/sfl_1.2.3_amd64.deb"
+[[ -f "$latest" && ! -f "$work/repo/pool/sfl/old_amd64.deb" ]]
 rm "$latest"
 bash "$work/repo/scripts/build-repo.sh" "$work/repo/package.json"
 [[ -f "$latest" ]]
@@ -70,7 +70,7 @@ cp "$work/good.json" "$TEST_RELEASE"
 sed -i 's/Architecture: amd64/Architecture: arm64/' "$work/package/DEBIAN/control"
 dpkg-deb --build "$work/package" "$work/assets/SFL-1.2.3-amd64.deb" >/dev/null
 expect_failure
-sed -i 's/Architecture: arm64/Architecture: amd64/; s/Package: sing-box/Package: wrong-name/' "$work/package/DEBIAN/control"
+sed -i 's/Architecture: arm64/Architecture: amd64/; s/Package: sfl/Package: wrong-name/' "$work/package/DEBIAN/control"
 dpkg-deb --build "$work/package" "$work/assets/SFL-1.2.3-amd64.deb" >/dev/null
 expect_failure
 
@@ -83,6 +83,6 @@ gpg --verify "$release_dir/InRelease" >/dev/null 2>&1
 gpg --verify "$release_dir/Release.gpg" "$release_dir/Release" >/dev/null 2>&1
 [[ ! -s "$release_dir/main/binary-arm64/Packages" ]]
 [[ ! -e "$release_dir/main/binary-armhf" ]]
-rg -q '^Package: sing-box$' "$release_dir/main/binary-amd64/Packages"
-rg -q '^Filename: pool/sing-box/sing-box_1.2.3_amd64.deb$' "$release_dir/main/binary-amd64/Packages"
+rg -q '^Package: sfl$' "$release_dir/main/binary-amd64/Packages"
+rg -q '^Filename: pool/sfl/sfl_1.2.3_amd64.deb$' "$release_dir/main/binary-amd64/Packages"
 echo 'PASS: latest-only, missing package with lock, failed download, absent/ambiguous assets, prerelease, wrong package/architecture, signed metadata and empty indexes'
